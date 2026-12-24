@@ -28,7 +28,7 @@ date: '2026-10-17 00:00:00+09:00'
 author: kwaka1208
 tags:
   - blog
-draft: false # true にすると dev サーバーでのみ表示
+published: true # false にすると下書き（dev サーバーでのみ表示）
 images: # 任意。ギャラリー表示される
   - url: /images/2026/10/01.jpg
     alt: null

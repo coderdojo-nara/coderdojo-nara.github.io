@@ -4,7 +4,7 @@ date: '2026-12-24 23:50:00+09:00'
 author: kwaka1208
 tags:
 - blog
-draft: false
+published: true
 ---
 
 こんにちは、わか@CoderDojo 奈良です。

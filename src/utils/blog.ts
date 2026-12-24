@@ -28,8 +28,8 @@ export function sortPostsByDateDesc(posts: CollectionEntry<"blog">[]): Collectio
 
 /**
  * 記事一覧を取得する。
- * 本番ビルド時は draft: true の記事を除外し、ローカルの dev サーバーでは表示する。
+ * 本番ビルド時は published: false（下書き）の記事を除外し、ローカルの dev サーバーでは表示する。
  */
 export async function getBlogPosts(): Promise<CollectionEntry<"blog">[]> {
-  return await getCollection("blog", ({ data }) => !import.meta.env.PROD || !data.draft);
+  return await getCollection("blog", ({ data }) => !import.meta.env.PROD || data.published);
 }
