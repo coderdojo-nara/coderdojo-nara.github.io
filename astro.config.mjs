@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import rehypeExternalLinks from "rehype-external-links";
 
 import mdx from "@astrojs/mdx";
+import { unified } from "@astrojs/markdown-remark";
 
 import { siteFonts } from "./site-fonts.mjs";
 
@@ -63,6 +64,8 @@ export default defineConfig({
   },
   site: "https://coderdojo-nara.github.io",
   fonts: siteFonts,
+  // Astro 7 の既定値（"jsx"）はインライン要素間の空白を除去するため、従来どおりの圧縮にする
+  compressHTML: true,
   build: {
     inlineStylesheets: "always",
   },
@@ -101,15 +104,23 @@ export default defineConfig({
     mdx(),
   ],
   markdown: {
-    rehypePlugins: [[rehypeExternalLinks, { target: "_blank", rel: ["noopener", "noreferrer"] }]],
+    // rehype プラグインを使うため、Astro 7 既定の Sätteri ではなく unified（remark/rehype）で処理する
+    processor: unified({
+      rehypePlugins: [[rehypeExternalLinks, { target: "_blank", rel: ["noopener", "noreferrer"] }]],
+    }),
   },
   vite: {
     plugins: [yamlPlugin()],
     build: {
       chunkSizeWarningLimit: 1024,
+      // Astro 7（Vite 8）の既定は esnext で、古いブラウザ向けの書き方に変換されないため、
+      // Vite 7 までの既定値（baseline-widely-available）に合わせる
+      cssTarget: ["chrome107", "edge107", "firefox104", "safari16"],
+    },
+    dev: {
+      sourcemap: { css: true },
     },
     css: {
-      devSourcemap: true,
       transformer: "lightningcss",
     },
     resolve: {
