@@ -9,8 +9,6 @@ const staffUrl = "/staff/";
 
 const endpoint =
   "https://script.google.com/macros/s/AKfycbxmqio3iDQYH3E2LpgR0KilJOBvtYQaSafe4h3YR56QHMbGBnBn59q7qtxgbebmI0beDw/exec";
-const discordWebhookUrl =
-  "https://discord.com/api/webhooks/1527862640435789964/zD_2LJ3NGuSgnlJSuSXKlK5CxnepE4DIyNxsKPDlqJi95ISE1fGM1sWZzB00WNf3gQ-Y";
 
 const fields: CourierField[] = [
   {
@@ -63,7 +61,6 @@ const fields: CourierField[] = [
           endpoint={endpoint}
           formType="contact"
           fields={fields}
-          discordWebhookUrl={discordWebhookUrl}
           successMessage={`<h2>送信が完了しました</h2><p>お問い合わせありがとうございます。折り返しご連絡いたしますので、少々お待ちください。</p>`}
         />
       </div>
