@@ -12,9 +12,9 @@ published: true
 2026年、CoderDojo 奈良や生駒のニンジャがつかんだ進路がこれだけありました（私が把握しているものだけです）。
 
 - [WRO](https://wro-association.org/)世界大会出場
-- [ICU（国際基督教大学）](https://www.icu.ac.jp/)
-- [神山まるごと高専](https://kamiyama.ac.jp/)
-- [舞鶴高専](https://www.maizuru-ct.ac.jp/)
+- [国際基督教大学（ICU）](https://www.icu.ac.jp/)
+- [神山まるごと高等専門学校](https://kamiyama.ac.jp/)
+- [舞鶴工業高等専門学校](https://www.maizuru-ct.ac.jp/)
 
 この学校に行ったから素晴らしい、ということが言いたいわけではありません。どれも自分が望んだ進路だと伺っています、どんな進路でもいい自分で選んだ進路をしっかりと自分のものにしているのが素晴らしい。
 
