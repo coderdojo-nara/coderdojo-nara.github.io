@@ -1,4 +1,4 @@
-/* CoderDojo 奈良 リニューアルデザインの共通プリミティブ。
+/* CoderDojo 奈良「跳ぶ鹿」デザインの共通プリミティブ。
    全ページで再利用するコンテナ・ボタン・ページヘッダー・CTA を定義する。 */
 @layer components {
   /* Sticky footer: コンテンツが短くてもフッターを常にページ最下部へ配置する */
@@ -8,119 +8,139 @@
     min-height: 100vh;
   }
 
+  :root {
+    /* 斜めに切った帯の高低差 */
+    --dj-slope: clamp(34px, 6.2vw, 90px);
+  }
+
   .site-shell > main {
     flex: 1 0 auto;
   }
 
+  body {
+    line-break: strict;
+  }
+
+  main :where(h1, h2, h3, .dj-phrase) {
+    word-break: auto-phrase;
+  }
+
   .dj-wrap {
     margin: 0 auto;
-    max-width: 1200px;
+    max-width: 1240px;
     padding-inline: 32px;
   }
 
   .dj-wrap--narrow {
-    max-width: 900px;
+    max-width: 960px;
   }
 
-  /* アイブロウ（小見出しラベル） */
-  .dj-hero-eyebrow {
-    color: var(--brand-navy);
-    font-size: 14px;
-    font-weight: var(--font-weight-bold);
-    letter-spacing: 0.12em;
-    margin: 0 0 16px;
-  }
-
+  /* 紺の札の小見出し */
   .dj-page-eyebrow {
-    color: var(--brand-amber-dark);
-    font-size: 13px;
+    background: var(--brand-ink);
+    border-radius: 6px;
+    color: #fff;
+    display: inline-block;
+    font-size: 15px;
     font-weight: var(--font-weight-black);
-    letter-spacing: 0.16em;
-    margin: 0 0 12px;
+    letter-spacing: 0.08em;
+    margin: 0 0 18px;
+    padding: 4px 16px;
+    transform: rotate(-2deg);
   }
 
   /* セクション見出し */
   .dj-section-title {
-    color: var(--brand-navy);
-    font-size: 24px;
-    font-weight: var(--font-weight-black);
+    color: var(--brand-ink);
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3.6vw, 40px);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.35;
     margin: 0;
+  }
+
+  /* 傾けて大きく見せる文字（Be Cool! など） */
+  .dj-shout {
+    color: var(--brand-ink);
+    font-family: var(--font-display);
+    font-size: clamp(52px, 7vw, 96px);
+    font-weight: var(--font-weight-normal);
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    margin: 0;
+    transform: rotate(-5deg);
+    white-space: nowrap;
+  }
+
+  /* 枠付きのカード */
+  .dj-card {
+    background: #fff;
+    border: 3px solid var(--brand-ink);
+    border-radius: 16px;
   }
 
   /* ボタン */
   .dj-btn {
-    border-radius: 8px;
-    display: inline-block;
-    font-weight: var(--font-weight-bold);
+    align-items: center;
+    background: #fff;
+    border: 3px solid var(--brand-ink);
+    border-radius: 12px;
+    box-sizing: border-box;
+    color: var(--brand-ink);
+    display: inline-flex;
+    font-size: 17px;
+    font-weight: var(--font-weight-black);
+    gap: 8px;
+    justify-content: center;
+    min-height: 58px;
+    padding: 8px 28px;
     text-align: center;
     text-decoration: none;
-    transition: opacity 0.15s ease;
-    white-space: nowrap;
+    transition: transform 0.15s ease;
   }
 
   .dj-btn:hover {
-    opacity: 0.88;
+    background: var(--brand-yellow);
+    color: var(--brand-ink);
+    transform: rotate(-2deg) scale(1.03);
   }
 
   .dj-btn--primary {
-    background: var(--brand-navy);
+    background: var(--brand-ink);
     color: #fff;
-    padding: 14px 36px;
   }
 
-  .dj-btn--secondary {
-    border: 2px solid var(--brand-navy);
-    color: var(--brand-navy);
-    padding: 12px 36px;
-  }
-
-  .dj-btn--accent {
-    background: var(--brand-amber);
-    color: var(--brand-ink);
-    padding: 12px 28px;
-  }
-
-  .dj-btn--ghost-light {
-    border: 2px solid #fff;
-    color: #fff;
-    padding: 10px 28px;
-  }
-
-  .dj-btn--navy-outline {
-    border: 2px solid var(--brand-navy);
-    color: var(--brand-navy);
-    padding: 10px 28px;
-  }
-
-  .dj-btn--amber-outline {
-    border: 2px solid var(--brand-amber);
-    color: var(--brand-amber-dark);
-    padding: 10px 28px;
+  :where(a, button, summary):focus-visible {
+    outline: 4px solid var(--brand-ink);
+    outline-offset: 3px;
   }
 
   /* ページヘッダー（下層ページ共通） */
   .dj-page-header {
-    background: var(--brand-hero-gradient);
+    background: var(--brand-orange);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--dj-slope)), 0 100%);
   }
 
   .dj-page-header__inner {
     margin: 0 auto;
-    max-width: 1200px;
-    padding: 56px 32px 40px;
+    max-width: 1240px;
+    padding: 44px 32px calc(var(--dj-slope) + 44px);
   }
 
   .dj-page-header__title {
-    color: var(--brand-navy);
-    font-size: 38px;
-    font-weight: var(--font-weight-black);
-    line-height: 1.3;
-    margin: 0 0 16px;
+    color: var(--brand-ink);
+    font-family: var(--font-display);
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.35;
+    margin: 0;
   }
 
   .dj-page-header__lead {
-    color: var(--brand-ink-sub);
-    line-height: 2;
-    margin: 0;
+    color: var(--brand-ink);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.9;
+    margin: 18px 0 0;
     max-width: 760px;
   }
 
@@ -129,25 +149,31 @@
     max-width: var(--dj-content-measure);
   }
 
+  .dj-page-header--narrow .dj-page-header__title {
+    font-family: var(--font-body);
+    font-size: clamp(27px, 4vw, 42px);
+    font-weight: var(--font-weight-black);
+  }
+
   .dj-page-header--narrow .dj-page-header__lead {
     max-width: none;
   }
 
-  /* CTA バナー（ネイビー地） */
+  /* CTA バナー（黄色地） */
   .dj-cta {
-    background: var(--brand-navy);
-    color: #fff;
+    background: var(--brand-yellow);
+    color: var(--brand-ink);
   }
 
   .dj-cta__inner {
     align-items: center;
     display: flex;
     flex-wrap: wrap;
-    gap: 32px;
+    gap: 28px;
     justify-content: space-between;
     margin: 0 auto;
-    max-width: 1200px;
-    padding: 48px 32px;
+    max-width: 1240px;
+    padding: 64px 32px;
   }
 
   .dj-cta__inner--center {
@@ -156,16 +182,18 @@
   }
 
   .dj-cta__title {
-    color: #fff;
-    font-size: 24px;
-    font-weight: var(--font-weight-black);
+    color: var(--brand-ink);
+    font-family: var(--font-display);
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.4;
     margin: 0;
   }
 
   .dj-cta__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 16px;
   }
 
   @media (width < 640px) {
@@ -175,8 +203,19 @@
       padding-inline: 20px;
     }
 
-    .dj-page-header__title {
-      font-size: 30px;
+    .dj-page-header__inner {
+      padding-block: 28px calc(var(--dj-slope) + 28px);
     }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dj-btn {
+      transition: none;
+    }
+  }
+
+  /* 傾けた写真や見出しが画面の外にはみ出しても、横スクロールさせない */
+  main {
+    overflow-x: clip;
   }
 }

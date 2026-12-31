@@ -23,18 +23,24 @@
   }
 
   .dj-prose h2 {
-    border-left: 5px solid var(--brand-amber);
-    color: var(--brand-navy);
-    font-size: 24px;
+    background: linear-gradient(
+      transparent 62%,
+      var(--brand-yellow) 62%,
+      var(--brand-yellow) 92%,
+      transparent 92%
+    );
+    color: var(--brand-ink);
+    font-size: 25px;
     font-weight: var(--font-weight-black);
-    line-height: 1.4;
-    margin: 48px 0 16px;
-    padding-left: 16px;
+    line-height: 1.5;
+    margin: 52px 0 18px;
+    padding-inline: 6px;
+    width: fit-content;
   }
 
   .dj-prose h3 {
-    color: var(--brand-navy);
-    font-size: 19px;
+    color: var(--brand-ink);
+    font-size: 20px;
     font-weight: var(--font-weight-bold);
     line-height: 1.5;
     margin: 32px 0 12px;
@@ -47,15 +53,16 @@
   }
 
   .dj-prose a {
-    color: var(--brand-navy);
+    color: var(--brand-ink);
     font-weight: var(--font-weight-medium);
     text-decoration: underline;
-    text-decoration-color: var(--brand-amber);
+    text-decoration-color: var(--brand-orange);
+    text-decoration-thickness: 3px;
     text-underline-offset: 3px;
   }
 
   .dj-prose a:hover {
-    color: var(--brand-amber-dark);
+    color: var(--brand-orange-dark);
   }
 
   .dj-prose ul,
@@ -71,7 +78,8 @@
   }
 
   .dj-prose li::marker {
-    color: var(--brand-amber);
+    color: var(--brand-orange-dark);
+    font-weight: var(--font-weight-black);
   }
 
   .dj-prose strong {
@@ -80,8 +88,7 @@
   }
 
   .dj-prose img {
-    border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(20, 40, 70, 0.1);
+    border-radius: 8px;
     display: block;
     height: auto;
     margin: 24px 0;
@@ -90,8 +97,7 @@
 
   .dj-prose iframe {
     border: 0;
-    border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(20, 40, 70, 0.1);
+    border-radius: 8px;
     display: block;
     margin: 24px 0;
     max-width: 100%;
@@ -100,14 +106,14 @@
 
   .dj-prose hr {
     border: 0;
-    border-top: 1px solid var(--brand-border);
+    border-top: 3px dashed var(--brand-border);
     margin: 40px 0;
   }
 
   .dj-prose blockquote {
     background: var(--brand-surface);
-    border-left: 4px solid var(--brand-navy);
-    border-radius: 8px;
+    border: 0;
+    border-radius: 12px;
     color: var(--brand-ink-sub);
     margin: 24px 0;
     padding: 16px 20px;
@@ -129,6 +135,6 @@
 
   .dj-prose th {
     background: var(--brand-surface);
-    color: var(--brand-navy);
+    color: var(--brand-ink);
   }
 }

@@ -30,103 +30,187 @@ const ctaHref = isActive("/join/") ? joinUrl : "/join/";
     >
       {logoText}
     </a>
-    <nav class="site-header__nav">
+    <nav
+      class="site-header__nav"
+      aria-label="メインメニュー"
+    >
       {
         navData.map((item) => (
           <a
             href={item.path}
-            class:list={["site-header__link", { "is-active": isActive(item.path) }]}
+            class="site-header__link"
             aria-current={isActive(item.path) ? "page" : undefined}
           >
             {item.name}
           </a>
         ))
       }
-      <a
-        href={ctaHref}
-        class="site-header__cta"
-      >
-        参加申し込み
-      </a>
     </nav>
+    <a
+      href={ctaHref}
+      class="site-header__cta"
+    >
+      参加申し込み
+    </a>
+    {/* スマホ用のメニュー。JavaScript なしで開閉できる */}
+    <details class="site-header__menu">
+      <summary>メニュー</summary>
+      <nav aria-label="メニュー">
+        {
+          navData.map((item) => (
+            <a
+              href={item.path}
+              aria-current={isActive(item.path) ? "page" : undefined}
+            >
+              {item.name}
+            </a>
+          ))
+        }
+      </nav>
+    </details>
   </div>
 </header>
 
 <style>
   .site-header {
-    background: var(--brand-navy);
-    color: #fff;
+    background: var(--brand-orange);
+    color: var(--brand-ink);
     position: sticky;
     top: 0;
     z-index: var(--layer-2, 20);
   }
 
   .site-header__inner {
-    max-width: 1200px;
+    max-width: 1240px;
+    min-height: 72px;
     margin: 0 auto;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 18px 32px;
-    flex-wrap: wrap;
-    gap: 16px;
+    gap: 24px;
+    padding: 10px 32px;
+    position: relative;
   }
 
-  .site-header__logo {
-    font-weight: var(--font-weight-black);
-    font-size: 20px;
-    letter-spacing: 0.02em;
-    color: #fff;
+  .site-header a {
+    align-items: center;
+    color: var(--brand-ink);
+    display: inline-flex;
+    font-weight: var(--font-weight-bold);
+    min-height: 44px;
     text-decoration: none;
     white-space: nowrap;
+  }
+
+  .site-header a.site-header__logo {
+    font-size: 21px;
+    font-weight: var(--font-weight-black);
+    margin-right: auto;
   }
 
   .site-header__nav {
     display: flex;
-    gap: 28px;
-    font-size: 14px;
-    align-items: center;
-    flex-wrap: wrap;
+    gap: 24px;
+    font-size: 15px;
   }
 
-  .site-header__link {
-    color: var(--brand-nav-inactive);
-    text-decoration: none;
-    transition: color 0.15s ease;
+  .site-header a:hover:not(.site-header__cta),
+  .site-header a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 7px;
   }
 
-  .site-header__link:hover {
+  .site-header a.site-header__cta {
+    background: var(--brand-ink);
+    border-radius: 10px;
     color: #fff;
+    font-size: 15px;
+    padding: 0 22px;
   }
 
-  .site-header__link.is-active {
-    color: #fff;
-    font-weight: var(--font-weight-bold);
-  }
-
-  .site-header__cta {
-    background: var(--brand-amber);
+  .site-header a.site-header__cta:hover {
+    background: var(--brand-yellow);
     color: var(--brand-ink);
-    font-weight: var(--font-weight-bold);
-    padding: 8px 20px;
-    border-radius: 6px;
-    text-decoration: none;
-    white-space: nowrap;
-    transition: opacity 0.15s ease;
   }
 
-  .site-header__cta:hover {
-    opacity: 0.88;
+  .site-header__menu {
+    display: none;
   }
 
-  @media (width < 640px) {
+  @media (width < 900px) {
     .site-header__inner {
-      padding: 16px 20px;
+      gap: 10px;
+      min-height: 64px;
+      padding-inline: 20px;
     }
 
     .site-header__nav {
-      gap: 16px 18px;
-      width: 100%;
+      display: none;
+    }
+
+    .site-header a.site-header__logo {
+      font-size: 17px;
+    }
+
+    .site-header a.site-header__cta {
+      font-size: 14px;
+      padding: 0 16px;
+    }
+
+    .site-header__menu {
+      display: block;
+      font-size: 14px;
+      font-weight: var(--font-weight-bold);
+    }
+
+    .site-header__menu summary {
+      align-items: center;
+      cursor: pointer;
+      display: flex;
+      list-style: none;
+      min-height: 44px;
+      padding-left: 6px;
+    }
+
+    .site-header__menu summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .site-header__menu nav {
+      background: #fff;
+      border-block: 3px solid var(--brand-ink);
+      display: flex;
+      flex-direction: column;
+      left: 0;
+      padding: 10px 20px 16px;
+      position: absolute;
+      right: 0;
+      top: 100%;
+    }
+
+    .site-header__menu nav a {
+      border-bottom: 2px dashed var(--brand-border);
+      font-size: 17px;
+      min-height: 52px;
+    }
+
+    .site-header__menu nav a:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  @media (width < 360px) {
+    .site-header__inner {
+      gap: 6px;
+      padding-inline: 14px;
+    }
+
+    .site-header a.site-header__logo {
+      font-size: 15px;
+    }
+
+    .site-header a.site-header__cta {
+      padding: 0 10px;
     }
   }
 </style>

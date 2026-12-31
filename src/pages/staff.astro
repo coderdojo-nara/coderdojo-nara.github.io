@@ -48,7 +48,7 @@ const staffMembers = staffData.filter((member) => !import.meta.env.PROD || !memb
             {member.link && (
               <a
                 href={member.link}
-                class="dj-btn dj-btn--navy-outline staff-card__link"
+                class="dj-btn staff-card__link"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -82,9 +82,9 @@ const staffMembers = staffData.filter((member) => !import.meta.env.PROD || !memb
     gap: 28px;
     align-items: start;
     padding: 28px;
-    border: 1px solid var(--brand-border);
-    border-radius: 12px;
     background: #fff;
+    border: 3px solid var(--brand-ink);
+    border-radius: 16px;
   }
 
   .staff-card__avatar {
@@ -92,13 +92,13 @@ const staffMembers = staffData.filter((member) => !import.meta.env.PROD || !memb
     height: 128px;
     object-fit: cover;
     border-radius: 50%;
-    border: 3px solid var(--brand-surface);
-    box-shadow: 0 6px 18px rgba(20, 40, 70, 0.12);
+    border: 3px solid var(--brand-ink);
+    box-sizing: border-box;
   }
 
   .staff-card__name {
     margin: 0 0 6px;
-    color: var(--brand-navy);
+    color: var(--brand-ink);
     font-size: 22px;
     font-weight: var(--font-weight-black);
   }
@@ -114,10 +114,10 @@ const staffMembers = staffData.filter((member) => !import.meta.env.PROD || !memb
 
   .staff-card__tag {
     padding: 4px 12px;
-    border-radius: 999px;
-    background: var(--brand-amber);
+    border-radius: 6px;
+    background: var(--brand-yellow);
     color: var(--brand-ink);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: var(--font-weight-bold);
     line-height: 1.6;
   }
@@ -125,7 +125,7 @@ const staffMembers = staffData.filter((member) => !import.meta.env.PROD || !memb
   .staff-card__address {
     margin: 0 0 14px;
     color: var(--brand-ink-muted);
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.7;
   }
 
@@ -137,11 +137,7 @@ const staffMembers = staffData.filter((member) => !import.meta.env.PROD || !memb
   }
 
   .staff-card__link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 24px;
-    font-size: 14px;
+    font-size: 15px;
   }
 
   /* 外部サイトへ移動することを示すアイコン */
