@@ -18,14 +18,10 @@ const props = Astro.props;
 const isTopPage = Astro.url.pathname === "/";
 const formattedTitle = isTopPage
   ? `${seoData.name} | ${seoData.tagline}`
-  : seoData.titleFormat
-      .replace("{title}", props.title)
-      .replace("{siteName}", seoData.name);
+  : seoData.titleFormat.replace("{title}", props.title).replace("{siteName}", seoData.name);
 const pageDescription = props.description || seoData.description;
-const rawImage = props.image || seoData.logoSource;
-const pageImage = rawImage
-  ? new URL(rawImage, Astro.url.origin).toString()
-  : rawImage;
+const rawImage = props.image || seoData.ogImage;
+const pageImage = rawImage ? new URL(rawImage, Astro.url.origin).toString() : rawImage;
 ---
 
 <!doctype html>
@@ -56,6 +52,10 @@ const pageImage = rawImage
     <link
       rel="manifest"
       href="/favicon/manifest.json"
+    />
+    <meta
+      name="theme-color"
+      content="#ff8a1f"
     />
     <meta
       name="generator"
@@ -89,7 +89,14 @@ const pageImage = rawImage
         },
         optional: {
           description: pageDescription,
+          siteName: seoData.name,
+          locale: "ja_JP",
         },
+        image: props.image ? undefined : { alt: seoData.ogImageAlt, width: 1200, height: 630 },
+      }}
+      twitter={{
+        card: "summary_large_image",
+        site: seoData.twitterHandle,
       }}
       extend={{
         link: [
