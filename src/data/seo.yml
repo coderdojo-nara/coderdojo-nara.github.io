@@ -2,6 +2,8 @@ name: CoderDojo 奈良
 tagline: 子どものためのプログラミングクラブ
 url: https://coderdojo-nara.github.io
 description: 奈良市で開催している子どものためのプログラミングコミュニティ
-logoSource: /images/OGP/default.png
+logoSource: /favicon/icon-512.png
+ogImage: /images/OGP/og.png # 元データは design/og.svg（1200×630）
+ogImageAlt: 跳ぶ鹿のロゴと「CoderDojo 奈良 子どものためのプログラミングクラブ」の文字
 titleFormat: "{title} | {siteName}"
 twitterHandle: "@CoderDojoNara"
