@@ -566,9 +566,10 @@ const schedule = [
 
   .hero__art {
     position: absolute;
-    right: -90px;
-    top: -6px;
-    width: min(57vw, 820px);
+    /* 広い画面では本文の幅より右へ張り出し、狭まるほど内側に寄せて画面の端で切れないようにする */
+    right: clamp(-90px, calc((1240px - 100vw) / 2 + 26px), 26px);
+    top: 4px;
+    width: min(55.5vw, 800px);
   }
 
   .hero__fx {
@@ -1017,7 +1018,11 @@ const schedule = [
   /* レスポンシブ */
   @media (width < 1240px) {
     .hero__text {
-      width: 47%;
+      width: 45%;
+    }
+
+    .hero__art {
+      width: 53vw;
     }
 
     .next__inner {
@@ -1064,12 +1069,13 @@ const schedule = [
     }
 
     .hero__art {
-      margin: 10px -6% 0;
+      margin: 10px auto 0;
+      max-width: 620px;
       padding-bottom: calc(var(--dj-slope) + 32px);
       position: relative;
       right: 0;
       top: 0;
-      width: 112%;
+      width: 100%;
     }
 
     .hero__deer {
