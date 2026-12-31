@@ -9,8 +9,6 @@ const staffUrl = "/staff/";
 
 const endpoint =
   "https://script.google.com/macros/s/AKfycbxmqio3iDQYH3E2LpgR0KilJOBvtYQaSafe4h3YR56QHMbGBnBn59q7qtxgbebmI0beDw/exec";
-const discordWebhookUrl =
-  "https://discord.com/api/webhooks/1527862640435789964/zD_2LJ3NGuSgnlJSuSXKlK5CxnepE4DIyNxsKPDlqJi95ISE1fGM1sWZzB00WNf3gQ-Y";
 
 const fields: CourierField[] = [
   {
@@ -63,7 +61,6 @@ const fields: CourierField[] = [
           endpoint={endpoint}
           formType="contact"
           fields={fields}
-          discordWebhookUrl={discordWebhookUrl}
           successMessage={`<h2>送信が完了しました</h2><p>お問い合わせありがとうございます。折り返しご連絡いたしますので、少々お待ちください。</p>`}
         />
       </div>
@@ -81,7 +78,7 @@ const fields: CourierField[] = [
       </p>
       <a
         href={xUrl}
-        class="dj-btn dj-btn--navy-outline channel__cta"
+        class="dj-btn channel__cta"
         target="_blank"
         rel="noopener noreferrer"
         >@CoderDojoNara</a
@@ -96,7 +93,7 @@ const fields: CourierField[] = [
       <p class="channel__text">運営メンバーの紹介はこちらのページにあります。</p>
       <a
         href={staffUrl}
-        class="dj-btn dj-btn--amber-outline channel__cta"
+        class="dj-btn channel__cta"
         >運営メンバーを見る</a
       >
     </article>
@@ -105,12 +102,13 @@ const fields: CourierField[] = [
 
 <style>
   .form-section {
-    padding: 32px 32px 8px;
+    padding-block: 48px 8px;
   }
 
   .form-card {
-    border: 1px solid var(--brand-border);
-    border-radius: 12px;
+    background: #fff;
+    border: 3px solid var(--brand-ink);
+    border-radius: 16px;
     padding: 36px;
     display: flex;
     flex-direction: column;
@@ -121,24 +119,24 @@ const fields: CourierField[] = [
     font-weight: var(--font-weight-black);
     font-size: 19px;
     margin: 0;
-    color: var(--brand-navy);
+    color: var(--brand-ink);
   }
 
   .form-card__text {
     line-height: 1.9;
     color: var(--brand-ink-sub);
     margin: 0;
-    font-size: 14px;
+    font-size: 16px;
   }
 
   /* Courier の公開 CSS 変数をサイトのブランドトークンに接続 */
   .courier-wrap {
     margin-top: 8px;
-    --courier-accent: var(--brand-navy);
+    --courier-accent: var(--brand-ink);
     --courier-accent-contrast: #ffffff;
     --courier-text: var(--brand-ink);
     --courier-muted: var(--brand-ink-sub);
-    --courier-border: var(--brand-border);
+    --courier-border: var(--brand-ink-muted);
     /* サイトはライト固定のため、OS のダークモードでも背景を白に固定する */
     --courier-bg: #ffffff;
     --courier-error: #dc2626;
@@ -147,15 +145,16 @@ const fields: CourierField[] = [
   }
 
   .channels {
-    padding: 24px 32px 64px;
+    padding-block: 24px 72px;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 28px;
   }
 
   .channel {
-    border: 1px solid var(--brand-border);
-    border-radius: 12px;
+    background: #fff;
+    border: 3px solid var(--brand-ink);
+    border-radius: 16px;
     padding: 36px;
     display: flex;
     flex-direction: column;
@@ -165,7 +164,9 @@ const fields: CourierField[] = [
   .channel__chip {
     width: 48px;
     height: 48px;
+    border: 3px solid var(--brand-ink);
     border-radius: 10px;
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -187,33 +188,32 @@ const fields: CourierField[] = [
   }
 
   .channel__chip--amber {
-    background: var(--brand-notice-bg);
-    color: var(--brand-amber-dark);
+    background: var(--brand-yellow);
+    color: var(--brand-ink);
   }
 
   .channel__title {
     font-weight: var(--font-weight-black);
     font-size: 19px;
     margin: 0;
-    color: var(--brand-navy);
+    color: var(--brand-ink);
   }
 
   .channel__text {
     line-height: 1.9;
     color: var(--brand-ink-sub);
     margin: 0;
-    font-size: 14px;
+    font-size: 16px;
     flex: 1;
   }
 
   .channel__cta {
-    padding: 11px 12px;
+    align-self: flex-start;
   }
 
   @media (width < 860px) {
     .channels {
       grid-template-columns: 1fr;
-      max-width: 480px;
     }
   }
 </style>

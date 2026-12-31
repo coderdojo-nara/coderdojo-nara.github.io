@@ -90,12 +90,12 @@ import SpeakerDeck from "../components/SpeakerDeck.astro";
       <div class="dj-cta__actions">
         <a
           href="/join/"
-          class="dj-btn dj-btn--accent"
+          class="dj-btn dj-btn--primary"
           >参加方法を見る</a
         >
         <a
           href="/contact/"
-          class="dj-btn dj-btn--ghost-light"
+          class="dj-btn"
           >お問い合わせ</a
         >
       </div>
@@ -114,23 +114,24 @@ import SpeakerDeck from "../components/SpeakerDeck.astro";
   }
 
   .whatis__card {
-    border-radius: 12px;
+    border: 3px solid var(--brand-ink);
+    border-radius: 16px;
     padding: 36px;
   }
 
   .whatis__card--en {
-    border: 1px solid var(--brand-border);
+    background: #fff;
   }
 
   .whatis__card--ja {
-    background: var(--brand-surface);
+    background: var(--brand-notice-bg);
   }
 
   .whatis__title {
     font-weight: var(--font-weight-black);
     font-size: 22px;
     margin: 0 0 16px;
-    color: var(--brand-navy);
+    color: var(--brand-ink);
   }
 
   .whatis__title-sub {
@@ -143,7 +144,7 @@ import SpeakerDeck from "../components/SpeakerDeck.astro";
     line-height: 2;
     color: var(--brand-ink-sub);
     margin: 0 0 16px;
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .whatis__text:last-child {
@@ -187,9 +188,9 @@ import SpeakerDeck from "../components/SpeakerDeck.astro";
   }
 
   .video-section__frame {
-    border-radius: 12px;
+    border-radius: 10px;
     overflow: hidden;
-    box-shadow: 0 12px 32px rgba(20, 40, 70, 0.15);
+    transform: rotate(-2deg);
     aspect-ratio: 16 / 9;
   }
 

@@ -29,6 +29,7 @@ const pageUrl = (n: number) => (n === 1 ? "/blog/" : `/blog/${n}/`);
 const current = page.currentPage;
 const last = page.lastPage;
 const pageItems: (number | "ellipsis")[] = [];
+
 for (let n = 1; n <= last; n++) {
   if (n === 1 || n === last || (n >= current - 1 && n <= current + 1)) {
     pageItems.push(n);
@@ -57,7 +58,7 @@ for (let n = 1; n <= last; n++) {
           {page.data.map((post) => (
             <a
               href={getPostUrl(post)}
-              class="post-row"
+              class="dj-card post-row"
             >
               <span class="post-row__date">{formatPostDate(post.data.date)}</span>
               <span class="post-row__author">{post.data.author}</span>
@@ -103,47 +104,45 @@ for (let n = 1; n <= last; n++) {
 
 <style>
   .post-list {
-    padding: 24px 32px 40px;
-    display: flex;
-    flex-direction: column;
+    padding-block: 48px 64px;
   }
 
   .post-list__items {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    gap: 16px;
   }
 
   .post-row {
     display: grid;
-    grid-template-columns: 130px 90px 1fr;
-    gap: 20px;
-    padding: 22px 8px;
-    border-bottom: 1px solid var(--brand-border-hairline);
+    grid-template-columns: 120px 1fr auto;
+    gap: 4px 20px;
+    padding: 22px 26px;
     align-items: baseline;
     color: var(--brand-ink);
     text-decoration: none;
-    transition: opacity 0.15s ease;
+    transition: transform 0.2s ease;
   }
 
   .post-row:hover {
-    opacity: 0.75;
+    background: var(--brand-yellow);
+    transform: translateY(-3px) rotate(-0.5deg);
   }
 
-  .post-row__date {
-    font-size: 13px;
-    color: var(--brand-ink-muted);
+  .post-row__date,
+  .post-row__author {
+    font-size: 14px;
+    font-weight: var(--font-weight-bold);
   }
 
   .post-row__author {
-    font-size: 12px;
-    font-weight: var(--font-weight-bold);
-    color: var(--brand-amber-dark);
+    order: 3;
   }
 
   .post-row__title {
-    font-weight: var(--font-weight-bold);
-    font-size: 16px;
-    line-height: 1.7;
+    font-weight: var(--font-weight-black);
+    font-size: 18px;
+    line-height: 1.6;
+    word-break: auto-phrase;
   }
 
   .post-list__empty {
@@ -162,33 +161,33 @@ for (let n = 1; n <= last; n++) {
   }
 
   .pagination__item {
-    width: 38px;
-    height: 38px;
-    border-radius: 8px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 14px;
-    font-weight: var(--font-weight-bold);
+    font-size: 16px;
+    font-weight: var(--font-weight-black);
     text-decoration: none;
-    color: var(--brand-navy);
-    border: 1px solid var(--brand-border);
-    transition: opacity 0.15s ease;
+    color: var(--brand-ink);
+    border: 3px solid var(--brand-ink);
+    box-sizing: border-box;
   }
 
   .pagination__item:hover {
-    opacity: 0.75;
+    background: var(--brand-yellow);
   }
 
-  .pagination__item--current {
-    background: var(--brand-navy);
+  .pagination__item--current,
+  .pagination__item--current:hover {
+    background: var(--brand-ink);
     color: #fff;
-    border-color: var(--brand-navy);
   }
 
   .pagination__ellipsis {
-    width: 38px;
-    height: 38px;
+    width: 46px;
+    height: 46px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -197,12 +196,23 @@ for (let n = 1; n <= last; n++) {
 
   @media (width < 640px) {
     .post-row {
-      grid-template-columns: 1fr;
-      gap: 4px;
+      grid-template-columns: 1fr auto;
+      padding: 18px 20px;
     }
 
     .post-row__author {
-      order: 3;
+      order: 0;
+    }
+
+    .post-row__title {
+      grid-column: 1 / -1;
+      order: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .post-row {
+      transition: none;
     }
   }
 </style>

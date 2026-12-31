@@ -2,25 +2,25 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  --color-brand: var(--brand-navy);
-  --color-brand-muted: var(--brand-navy-dark);
+  --color-brand: var(--brand-ink);
+  --color-brand-muted: var(--brand-ink);
   --color-brand-subtle: var(--brand-ink-sub);
   --color-brand-on: var(--gray-0);
 
   /* アクセント（アンバー） */
-  --color-accent: var(--brand-amber);
-  --color-accent-strong: var(--brand-amber-dark);
+  --color-accent: var(--brand-orange);
+  --color-accent-strong: var(--brand-orange-dark);
   --color-accent-on: var(--brand-ink);
 
   --color-text: var(--brand-ink);
-  --color-text-strong: var(--brand-navy);
+  --color-text-strong: var(--brand-ink);
   --color-text-muted: var(--brand-ink-sub);
   --color-text-subtle: var(--brand-ink-muted);
-  --color-text-on-muted: var(--brand-navy);
+  --color-text-on-muted: var(--brand-ink);
   --color-text-on-brand: var(--gray-0);
   --color-text-inverse: var(--gray-0);
-  --color-link: var(--brand-navy);
-  --color-link-hover: var(--brand-navy-dark);
+  --color-link: var(--brand-ink);
+  --color-link-hover: var(--brand-ink);
 
   --color-bg: var(--gray-0);
   --color-bg-surface: var(--brand-surface);
@@ -29,11 +29,11 @@
   --color-bg-highlight: var(--brand-notice-bg);
   --color-bg-brand: var(--color-brand);
   --color-bg-brand-muted: var(--color-brand-muted);
-  --color-bg-inverse: var(--brand-navy);
+  --color-bg-inverse: var(--brand-ink);
 
   --color-border: var(--brand-border);
   --color-border-inputs: var(--brand-ink-muted);
-  --color-border-strong: var(--brand-navy);
+  --color-border-strong: var(--brand-ink);
   --color-border-subtle: var(--brand-border-hairline);
 
   --color-state-hover: rgba(31, 58, 95, 0.05);

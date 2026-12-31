@@ -18,11 +18,13 @@ import Page from "@layouts/Page.astro";
       <a
         href="/"
         class="dj-btn dj-btn--primary"
-      >ホームへ戻る</a>
+        >ホームへ戻る</a
+      >
       <a
         href="/blog/"
-        class="dj-btn dj-btn--secondary"
-      >ブログを見る</a>
+        class="dj-btn"
+        >ブログを見る</a
+      >
     </div>
   </section>
 </Page>
@@ -37,16 +39,18 @@ import Page from "@layouts/Page.astro";
 
   .notfound__code {
     margin: 0;
-    color: var(--brand-amber);
+    color: var(--brand-orange);
+    display: inline-block;
+    font-family: var(--font-display);
     font-size: 96px;
-    font-weight: var(--font-weight-black);
-    line-height: 1;
-    letter-spacing: 0.02em;
+    line-height: 1.2;
+    padding: 0 0.3em;
+    transform: rotate(-3deg);
   }
 
   .notfound__title {
-    margin: 16px 0 0;
-    color: var(--brand-navy);
+    margin: 32px 0 0;
+    color: var(--brand-ink);
     font-size: 28px;
     font-weight: var(--font-weight-black);
   }

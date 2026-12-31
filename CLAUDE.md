@@ -17,6 +17,10 @@ Astro 6 製の静的サイト。`main` に push すると GitHub Actions（`.git
 
 `published: true` のときだけ詳細と申込ボタンが表示される。`false`（または未指定）や `date` が空のときは「お待ちください」の案内文と connpass グループへのボタンが表示される。
 
+### トップページの写真
+
+`src/data/topPhotos.yml` を編集し、画像を `public/images/top/` に置く。3枚で並べる前提（スマホでは先頭の2枚）。横幅 720px 程度に縮小し、位置情報を消した、顔が写っていないものを使う。
+
 ### ブログ記事
 
 `src/content/blog/<年>/YYYY-MM-DD-<slug>.md`（MDX も可）を追加する。frontmatter のスキーマは `src/content.config.ts` の `blogPostSchema`。

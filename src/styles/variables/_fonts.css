@@ -1,5 +1,6 @@
-/* Font families: `--font-body` is defined by Astro's <Font /> (see `site-fonts.mjs`).
-   Headings share the same family (Noto Sans JP) — aliased here. */
+/* Font families: `--font-body` (Noto Sans JP) と `--font-display` (Dela Gothic One) は
+   Astro の <Font /> が定義する（`site-fonts.mjs` 参照）。記事内などの見出しは本文と同じ書体、
+   大きな見出しは各コンポーネントで `--font-display` を指定する。 */
 
 :where(:root) {
   --font-headings: var(--font-body);

@@ -1,0 +1,9 @@
+# トップページの写真。3枚で並べる前提のレイアウト（スマホでは先頭の2枚を表示）
+# 差し替えるときは public/images/top/ に画像を置き、ここを書き換える
+# （横幅 720px 程度に縮小し、位置情報を消したもの。顔が写っていないものを選ぶ）
+- image: /images/top/microbit-car.jpg
+  alt: micro:bitを載せたブロックの車
+- image: /images/top/minecraft-truck.jpg
+  alt: マインクラフトで作ったトラックをスクリーンに映した様子
+- image: /images/top/robot-arm.jpg
+  alt: ブロックで組み立てたロボットアームを手に持つ様子

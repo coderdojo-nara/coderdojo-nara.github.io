@@ -43,7 +43,7 @@ const crewWantedUrl = "/crew-wanted/";
   {/* Be Cool! */}
   <section class="be-cool">
     <div class="dj-wrap be-cool__grid">
-      <h2 class="be-cool__title">Be Cool!</h2>
+      <h2 class="dj-shout">Be Cool!</h2>
       <p class="be-cool__text">
         CoderDojoにおける唯一のルールは"Be
         Cool!（カッコよくあれ！）"です。CoderDojoでは"Cool"であることだけが唯一のルールです。ひとりひとりがどうしたら"Cool"になれるかを考えて一緒に活動しましょう。
@@ -68,7 +68,7 @@ const crewWantedUrl = "/crew-wanted/";
         </div>
         <a
           href={connpassUrl}
-          class="dj-btn dj-btn--accent how-card__cta"
+          class="dj-btn dj-btn--primary how-card__cta"
           target="_blank"
           rel="noopener noreferrer"
           >connpassで申し込む</a
@@ -91,7 +91,7 @@ const crewWantedUrl = "/crew-wanted/";
         />
         <a
           href={crewWantedUrl}
-          class="dj-btn dj-btn--navy-outline how-card__cta"
+          class="dj-btn how-card__cta"
           >スタッフ募集ページを見る</a
         >
       </div>
@@ -100,7 +100,7 @@ const crewWantedUrl = "/crew-wanted/";
 
   {/* よくあるご質問 */}
   <section class="dj-wrap faq">
-    <h2 class="faq__title">よくあるご質問</h2>
+    <h2 class="dj-section-title faq__title">よくあるご質問</h2>
     <div class="faq__list">
       {
         faq.map((item) => (
@@ -154,32 +154,25 @@ const crewWantedUrl = "/crew-wanted/";
   .philosophy__photo {
     width: 100%;
     height: 300px;
+    box-sizing: border-box;
     object-fit: cover;
-    border-radius: 12px;
+    border-radius: 10px;
+    transform: rotate(2deg);
     display: block;
   }
 
   /* Be Cool! */
   .be-cool {
-    background: var(--brand-surface);
+    background: var(--brand-yellow);
+    clip-path: polygon(0 var(--dj-slope), 100% 0, 100% calc(100% - var(--dj-slope)), 0 100%);
   }
 
   .be-cool__grid {
-    padding-block: 56px;
+    padding-block: calc(var(--dj-slope) + 48px);
     display: grid;
-    grid-template-columns: 320px 1fr;
+    grid-template-columns: auto 1fr;
     gap: 48px;
     align-items: center;
-  }
-
-  .be-cool__title {
-    font-weight: var(--font-weight-black);
-    font-size: 40px;
-    margin: 0;
-    color: var(--brand-navy);
-    border-left: 6px solid var(--brand-navy);
-    padding-left: 24px;
-    line-height: 1.2;
   }
 
   .be-cool__text {
@@ -198,26 +191,28 @@ const crewWantedUrl = "/crew-wanted/";
   }
 
   .how-card {
-    border: 1px solid var(--brand-border);
-    border-radius: 12px;
+    background: #fff;
+    border: 3px solid var(--brand-ink);
+    border-radius: 16px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
   }
 
   .how-card__head {
+    border-bottom: 3px solid var(--brand-ink);
     padding: 20px 32px;
     font-weight: var(--font-weight-black);
     font-size: 20px;
   }
 
   .how-card__head--ninja {
-    background: var(--brand-navy);
+    background: var(--brand-ink);
     color: #fff;
   }
 
   .how-card__head--supporter {
-    background: var(--brand-amber);
+    background: var(--brand-orange);
     color: var(--brand-ink);
   }
 
@@ -233,14 +228,14 @@ const crewWantedUrl = "/crew-wanted/";
     line-height: 2;
     color: var(--brand-ink-sub);
     margin: 0;
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .notice {
     background: var(--brand-notice-bg);
     border-radius: 8px;
     padding: 14px 18px;
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.8;
     color: var(--brand-notice-text);
   }
@@ -255,7 +250,6 @@ const crewWantedUrl = "/crew-wanted/";
 
   .how-card__cta {
     margin-top: auto;
-    padding: 13px;
   }
 
   /* よくあるご質問 */
@@ -264,13 +258,7 @@ const crewWantedUrl = "/crew-wanted/";
   }
 
   .faq__title {
-    font-weight: var(--font-weight-black);
-    font-size: 28px;
-    margin: 0 0 32px;
-    color: var(--brand-ink);
-    border-left: 6px solid var(--brand-navy);
-    padding-left: 20px;
-    line-height: 1.3;
+    margin-bottom: 32px;
   }
 
   .faq__list {
@@ -280,8 +268,9 @@ const crewWantedUrl = "/crew-wanted/";
   }
 
   .faq__item {
-    border: 1px solid var(--brand-border);
-    border-radius: 12px;
+    background: #fff;
+    border: 3px solid var(--brand-ink);
+    border-radius: 16px;
     overflow: hidden;
     background: #fff;
   }
@@ -308,8 +297,8 @@ const crewWantedUrl = "/crew-wanted/";
     right: 24px;
     width: 12px;
     height: 12px;
-    border-right: 2px solid var(--brand-navy);
-    border-bottom: 2px solid var(--brand-navy);
+    border-right: 3px solid var(--brand-ink);
+    border-bottom: 3px solid var(--brand-ink);
     transform: translateY(-70%) rotate(45deg);
     transition: transform 0.2s ease;
   }
@@ -326,11 +315,11 @@ const crewWantedUrl = "/crew-wanted/";
     margin: 0;
     line-height: 2;
     color: var(--brand-ink-sub);
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .faq__a :global(a) {
-    color: var(--brand-navy);
+    color: var(--brand-ink);
     font-weight: var(--font-weight-bold);
   }
 
@@ -341,14 +330,13 @@ const crewWantedUrl = "/crew-wanted/";
 
   .join-cta__lead {
     margin: 0;
-    color: var(--brand-nav-inactive);
-    font-size: 15px;
+    font-weight: var(--font-weight-bold);
   }
 
   .join-cta__link {
-    color: var(--brand-amber);
-    font-weight: var(--font-weight-bold);
-    text-decoration: none;
+    color: var(--brand-ink);
+    font-weight: var(--font-weight-black);
+    text-underline-offset: 4px;
   }
 
   @media (width < 900px) {
@@ -362,6 +350,10 @@ const crewWantedUrl = "/crew-wanted/";
 
     .philosophy {
       padding-top: 32px;
+    }
+
+    .be-cool__grid {
+      padding-block: calc(var(--dj-slope) + 40px);
     }
   }
 </style>

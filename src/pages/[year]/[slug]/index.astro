@@ -35,7 +35,7 @@ const images = post.data.images ?? [];
       <h1 class="dj-page-header__title">{post.data.title}</h1>
       <p class="post-meta">
         <span>{date}</span>
-        <span class="post-meta__author">{post.data.author}</span>
+        <span>{post.data.author}</span>
       </p>
       {post.data.description && <p class="dj-page-header__lead">{post.data.description}</p>}
     </div>
@@ -81,21 +81,16 @@ const images = post.data.images ?? [];
     flex-wrap: wrap;
     gap: 14px;
     align-items: baseline;
-    margin: 0;
-    color: var(--brand-ink-muted);
-    font-size: 14px;
-  }
-
-  .post-meta__author {
-    color: var(--brand-amber-dark);
+    margin: 16px 0 0;
+    color: var(--brand-ink);
+    font-size: 15px;
     font-weight: var(--font-weight-bold);
-    font-size: 13px;
   }
 
   .post-back {
     margin-top: 48px;
     padding-top: 24px;
-    border-top: 1px solid var(--brand-border);
+    border-top: 3px solid var(--brand-ink);
     font-weight: var(--font-weight-bold);
   }
 </style>

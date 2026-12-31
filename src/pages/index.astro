@@ -4,6 +4,7 @@ import nextEventData from "@data/nextEvent.yml";
 import seoData from "@data/seo.yml";
 import supporters from "@data/supporters.yml";
 import affiliation from "@data/affiliation.yml";
+import topPhotos from "@data/topPhotos.yml";
 import { getBlogPosts, getPostUrl, sortPostsByDateDesc } from "@utils/blog";
 import { formatPostDate } from "@utils/date";
 import { getCollection } from "astro:content";
@@ -32,10 +33,13 @@ const indexPage = pages.find((p) => p.id === "index");
 
 const recentPosts = sortPostsByDateDesc(await getBlogPosts()).slice(0, 4);
 
-const badgeClass: Record<string, string> = {
-  success: "badge badge--success",
-  info: "badge badge--info",
-};
+// 開催日の流れ（2026年3月からの時間割）
+const schedule = [
+  { time: "12:45", title: "開場", text: "来た方から順次開始" },
+  { time: "14:00", title: "発表タイム", text: "今まで作ったものや、家や学校で作ったものもOK" },
+  { time: "発表のあと", title: "作品づくり・交流", text: "発表された作品で遊んだり、話したり" },
+  { time: "15:45", title: "撤収・解散", text: "16:00に終わります" },
+];
 ---
 
 <Page
@@ -44,825 +48,1115 @@ const badgeClass: Record<string, string> = {
 >
   {/* ヒーロー */}
   <section class="hero">
-    <div class="container hero__grid">
-      <div class="hero__main">
-        <div class="hero__intro">
-          <img
-            src="/images/logo/coderdojo-nara.svg"
-            alt="CoderDojo 奈良"
-            class="hero__logo"
-            width="115"
-            height="120"
-          />
-          <div>
-            <p class="eyebrow-label">子どものためのプログラミングクラブ</p>
-            <h1 class="hero__title">CoderDojo 奈良へようこそ</h1>
-          </div>
-        </div>
-        <p class="hero__text">
+    <div class="dj-wrap hero__inner">
+      <div class="hero__text">
+        <h1>
+          <span class="hero__name">子どものためのプログラミングクラブ<br />CoderDojo 奈良</span>
+          <span class="hero__copy">Be<br />Cool!</span>
+        </h1>
+        <p class="hero__lead dj-phrase">
           CoderDojoは、アイルランドで始まった子どものためのプログラミングクラブです。プログラミング以外にもコンピュータを使った活動が好きな子どもたちが仲間を見つける場所で、誰でも参加費用を払うことなく参加できます。
         </p>
-        <div class="btn-row">
-          <a
-            href="/join/"
-            class="btn btn--primary"
-            >参加する</a
-          >
-          <a
-            href="/about/"
-            class="btn btn--secondary"
-            >CoderDojoとは</a
-          >
-        </div>
       </div>
-
-      {/* 次回開催カード */}
-      <aside class="event-card">
-        <div class="event-card__ribbon">次回の開催</div>
-        <div class="event-card__body">
-          {
-            showEventDetail ? (
-              <Fragment>
-                <div class="event-card__date">
-                  <span class="event-card__day">{nextEvent.date}</span>
-                  <span class="event-card__weekday">{nextEvent.weekday}</span>
-                  <span class="event-card__time">{nextEvent.time}</span>
-                </div>
-                <p
-                  class="event-card__venue"
-                  set:html={nextEvent.venue?.replace(/\n/g, "<br>")}
-                />
-                <div class="event-card__badges">
-                  {nextEvent.badges.map((b) => (
-                    <span class={badgeClass[b.variant] ?? "badge"}>{b.label}</span>
-                  ))}
-                </div>
-                <a
-                  href={nextEvent.applyUrl}
-                  class="btn btn--primary event-card__cta"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  申し込みページへ
-                </a>
-              </Fragment>
-            ) : (
-              <Fragment>
-                <p class="event-card__notice">
-                  基本、第三土曜日に開催していますが、月によって変わる場合があります。月初めにconnpassでご案内しますので、グループに登録してお待ちください。
-                </p>
-                <a
-                  href={connpassGroupUrl}
-                  class="btn btn--primary event-card__cta"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  connpassグループへ
-                </a>
-              </Fragment>
-            )
-          }
-        </div>
-      </aside>
+      <div class="hero__art">
+        <svg
+          class="hero__fx"
+          viewBox="0 0 860 800"
+          aria-hidden="true"
+        >
+          <path
+            d="M1200 -44L250 190L1200 128ZM1200 292L60 420L1200 391ZM1200 474L330 690L1200 641Z"
+            fill="var(--brand-orange-light)"
+          ></path>
+          <g transform="translate(20 120) rotate(-13)"
+            ><g
+              class="fly"
+              style="animation-delay:-0s"
+              ><path
+                d="M0 10Q0 0 10 0H24l8 9h24l8-9H218Q228 0 228 10V68Q228 78 218 78H64l-8 9H32l-8-9H10Q0 78 0 68Z"
+                fill="#fff"
+              ></path><text
+                x="24"
+                y="51"
+                font-size="30"
+                font-weight="900"
+                fill="var(--brand-ink)"
+                >作品をつくる</text
+              ></g
+            ></g
+          ><g transform="translate(420 20) rotate(10)"
+            ><g
+              class="fly"
+              style="animation-delay:-0.8s"
+              ><path
+                d="M0 10Q0 0 10 0H24l8 9h24l8-9H128Q138 0 138 10V68Q138 78 128 78H64l-8 9H32l-8-9H10Q0 78 0 68Z"
+                fill="var(--brand-ink)"
+              ></path><text
+                x="24"
+                y="51"
+                font-size="30"
+                font-weight="900"
+                fill="#fff"
+                >ずっと</text
+              ></g
+            ></g
+          ><g transform="translate(676 275) rotate(-9)"
+            ><g
+              class="fly"
+              style="animation-delay:-1.5s"
+              ><path
+                d="M0 10Q0 0 10 0H24l8 9h24l8-9H158Q168 0 168 10V68Q168 78 158 78H64l-8 9H32l-8-9H10Q0 78 0 68Z"
+                fill="var(--brand-yellow)"
+              ></path><text
+                x="24"
+                y="51"
+                font-size="30"
+                font-weight="900"
+                fill="var(--brand-ink)"
+                >見せ合う</text
+              ></g
+            ></g
+          ><g transform="translate(50 630) rotate(11)"
+            ><g
+              class="fly"
+              style="animation-delay:-2s"
+              ><path
+                d="M0 10Q0 0 10 0H24l8 9h24l8-9H218Q228 0 228 10V68Q228 78 218 78H64l-8 9H32l-8-9H10Q0 78 0 68Z"
+                fill="var(--brand-blue)"
+              ></path><text
+                x="24"
+                y="51"
+                font-size="30"
+                font-weight="900"
+                fill="#fff"
+                >仲間に出会う</text
+              ></g
+            ></g
+          >
+          <g transform="translate(330 95) rotate(20)"
+            ><g
+              class="fly"
+              style="animation-delay:-1.2s"
+              ><rect
+                width="62"
+                height="62"
+                rx="6"
+                fill="var(--brand-yellow)"
+              ></rect><circle
+                cx="20"
+                cy="20"
+                r="8"
+                fill="var(--brand-ink)"
+              ></circle><circle
+                cx="42"
+                cy="42"
+                r="8"
+                fill="var(--brand-ink)"
+              ></circle></g
+            ></g
+          >
+          <g transform="translate(745 105) rotate(-25)"
+            ><g
+              class="fly"
+              style="animation-delay:-.4s"
+              ><circle
+                r="44"
+                fill="var(--brand-ink)"
+              ></circle><circle
+                r="17"
+                fill="var(--brand-orange)"
+              ></circle><path
+                d="M-6-60h12v20h-12zM-6 40h12v20h-12zM-60-6h20v12h-20zM40-6h20v12h-20z"
+                fill="var(--brand-ink)"
+              ></path></g
+            ></g
+          >
+          <g transform="translate(520 690) rotate(-30)"
+            ><g
+              class="fly"
+              style="animation-delay:-2.3s"
+              ><rect
+                width="54"
+                height="54"
+                rx="6"
+                fill="#fff"
+              ></rect><path
+                d="M14 27h26M27 14v26"
+                stroke="var(--brand-ink)"
+                stroke-width="7"
+              ></path></g
+            ></g
+          >
+        </svg>
+        <img
+          class="hero__deer"
+          src="/images/logo/coderdojo-nara-mark.svg"
+          alt="プログラムのブロックの中を跳ぶ、CoderDojo 奈良のロゴの鹿"
+          width="465"
+          height="434"
+        />
+      </div>
     </div>
   </section>
 
-  {/* 写真バンド */}
-  <img
-    src="/images/res/join-staff.jpg"
-    alt="CoderDojo 奈良の活動の様子"
-    class="photo-band"
-  />
-
-  {/* Be Cool! */}
-  <section class="container be-cool">
-    <h2 class="be-cool__title">Be Cool!</h2>
-    <p class="be-cool__text">
-      CoderDojoのただひとつのルールは、"Be
-      Cool!（カッコよくあれ！）"です。活動の中のすべてのことについて"Cool"であることを心がけてください。
-    </p>
+  {/* 次回開催 */}
+  <section class="next">
+    <div class="dj-wrap next__inner">
+      <h2 class="next__title">次回の開催</h2>
+      {
+        showEventDetail ? (
+          <Fragment>
+            <div>
+              <p class="next__date">
+                <span class="next__day">{nextEvent.date}</span>
+                <span>{nextEvent.weekday}</span>
+                <span>{nextEvent.time}</span>
+              </p>
+              <p set:html={nextEvent.venue?.replace(/\n/g, "<br>")} />
+              <p class="next__badges">
+                {nextEvent.badges.map((b) => (
+                  <span>{b.label}</span>
+                ))}
+              </p>
+            </div>
+            <a
+              href={nextEvent.applyUrl}
+              class="dj-btn next__cta"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              申し込みページへ
+            </a>
+          </Fragment>
+        ) : (
+          <Fragment>
+            <p class="dj-phrase">
+              基本、第三土曜日に開催していますが、月によって変わる場合があります。月初めにconnpassでご案内しますので、グループに登録してお待ちください。
+            </p>
+            <a
+              href={connpassGroupUrl}
+              class="dj-btn next__cta"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              connpassグループへ
+            </a>
+          </Fragment>
+        )
+      }
+    </div>
   </section>
 
-  {/* 開催情報 + 参加誘導 */}
-  <section class="info-section">
-    <div class="container">
-      <div class="info-grid">
-        <div class="info-cell">
-          <div class="info-cell__label">開催場所</div>
-          <p class="info-cell__body">
-            奈良県奈良市大宮町３丁目５−４１ ぷろぼの福祉ビル 5F会議室<br />
+  {/* できること */}
+  <section class="can">
+    <div class="dj-wrap">
+      <h2 class="title">Dojoでできること</h2>
+      <ol class="can__list">
+        <li>
+          <span
+            class="can__no"
+            aria-hidden="true"
+            >1</span
+          >
+          <h3>プログラミングを楽しむ</h3>
+          <p class="dj-phrase">
+            Scratchをはじめ、色々なツールで作品をつくります。micro:bitなどの小さなコンピュータも使えます。
+          </p>
+        </li>
+        <li>
+          <span
+            class="can__no"
+            aria-hidden="true"
+            >2</span
+          >
+          <h3>仲間をみつける</h3>
+          <p class="dj-phrase">
+            作品を見せ合ったり、わからないことを聞いたり。プログラミングの話ができる仲間に会えます。
+          </p>
+        </li>
+        <li>
+          <span
+            class="can__no"
+            aria-hidden="true"
+            >3</span
+          >
+          <h3>新しい世界をみつける</h3>
+          <p class="dj-phrase">
+            ゲーム、アニメ、ムービー、音楽。色んなものを作るうちに、本当に好きなことに出会えます。
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  {/* 写真（一覧は src/data/topPhotos.yml で定義） */}
+  <div class="photos">
+    {
+      topPhotos.map((photo) => (
+        <img
+          src={photo.image}
+          alt={photo.alt}
+          loading="lazy"
+        />
+      ))
+    }
+  </div>
+
+  {/* ルールと一日の流れ */}
+  <section class="rule">
+    <div class="dj-wrap rule__inner">
+      <div>
+        <h2 class="title">ルールは<wbr />ただひとつ</h2>
+        <p class="rule__text dj-phrase">
+          CoderDojoのただひとつのルールは、"Be
+          Cool!（カッコよくあれ！）"です。活動の中のすべてのことについて"Cool"であることを心がけてください。
+        </p>
+      </div>
+      <div>
+        <h2 class="title title--small">Dojoの一日</h2>
+        <dl class="day">
+          {
+            schedule.map((item) => (
+              <div>
+                <dt>{item.time}</dt>
+                <dd>
+                  <strong>{item.title}</strong>
+                  <span class="dj-phrase">{item.text}</span>
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  {/* 開催情報 */}
+  <section class="info">
+    <div class="dj-wrap">
+      <h2 class="title">どなたでも<wbr />無料で参加できます</h2>
+      <dl class="info__list">
+        <div>
+          <dt>開催場所</dt>
+          <dd>
+            奈良県奈良市大宮町３丁目５−４１<br />ぷろぼの福祉ビル 5F会議室
             <a
               href="https://maps.app.goo.gl/VLKTKLm1tsCLcxZr6"
               target="_blank"
               rel="noopener noreferrer"
               >Google Mapsで見る</a
             >
-          </p>
+          </dd>
         </div>
-        <div class="info-cell">
-          <div class="info-cell__label">開催日</div>
-          <p class="info-cell__body">毎月第三土曜日（月によって変わる場合があります）</p>
+        <div>
+          <dt>開催日</dt>
+          <dd>毎月第三土曜日<small>月によって変わる場合があります</small></dd>
         </div>
-        <div class="info-cell">
-          <div class="info-cell__label">参加費</div>
-          <p class="info-cell__body">無料。どなたでもご参加いただけます。</p>
+        <div>
+          <dt>参加費</dt>
+          <dd>無料</dd>
         </div>
-      </div>
-
-      <div class="join-banner">
-        <div class="join-banner__text">
-          <h2 class="join-banner__title">参加したい方へ</h2>
-          <p class="join-banner__lead">
-            参加申し込みはconnpassで受け付けています。登録していただくと開催ごとにメールでご案内します。
-          </p>
-        </div>
-        <div class="join-banner__actions">
-          <a
-            href="/join/"
-            class="btn btn--accent"
-            >参加方法を見る</a
-          >
-          <a
-            href="/contact/"
-            class="btn btn--ghost-light"
-            >お問い合わせ</a
-          >
-        </div>
-      </div>
+      </dl>
     </div>
   </section>
 
   {/* 最近のブログ記事 */}
-  <section class="container recent-blog">
-    <div class="recent-blog__head">
-      <h2 class="section-title">最近のブログ記事</h2>
+  <section class="blog">
+    <div class="dj-wrap">
+      <h2 class="title">最近のブログ記事</h2>
+      <ul class="blog__list">
+        {
+          recentPosts.map((post) => (
+            <li>
+              <a href={getPostUrl(post)}>
+                <span class="blog__date">{formatPostDate(post.data.date)}</span>
+                {post.data.title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
       <a
         href="/blog/"
-        class="recent-blog__more"
-        >記事一覧を見る →</a
+        class="blog__more"
+        >記事一覧を見る</a
       >
-    </div>
-    <div class="recent-blog__list">
-      {
-        recentPosts.map((post) => (
-          <a
-            href={getPostUrl(post)}
-            class="recent-blog__row"
-          >
-            <span class="recent-blog__date">{formatPostDate(post.data.date)}</span>
-            <span class="recent-blog__title">{post.data.title}</span>
-          </a>
-        ))
-      }
     </div>
   </section>
 
-  {/* サポート企業（一覧は src/data/supporters.yml で定義） */}
-  {
-    supporters.companies.length > 0 && (
-      <section class="supporters">
-        <div class="container">
-          <h2 class="supporters__title">{supporters.heading}</h2>
-          {supporters.description && <p class="supporters__lead">{supporters.description}</p>}
-          <ul class="supporters__list">
+  <section class="dj-wrap thanks">
+    {/* サポート企業（一覧は src/data/supporters.yml で定義） */}
+    {
+      supporters.companies.length > 0 && (
+        <Fragment>
+          <h2 class="title title--small">{supporters.heading}</h2>
+          {supporters.description && <p class="thanks__lead">{supporters.description}</p>}
+          <ul class="thanks__list">
             {supporters.companies.map((company) => (
               <li>
                 <a
                   href={company.url}
-                  class="supporters__link"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   <img
                     src={company.logo}
                     alt={company.alt || company.name}
-                    class="supporters__logo"
                     loading="lazy"
                   />
                 </a>
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-    )
-  }
+        </Fragment>
+      )
+    }
 
-  {/* Raspberry Pi財団の活動であることの表示（内容は src/data/affiliation.yml で定義） */}
-  <section class="affiliation">
-    <div class="container affiliation__inner">
+    {/* Raspberry Pi財団の活動であることの表示（内容は src/data/affiliation.yml で定義） */}
+    <div class="part-of">
       <img
         src={affiliation.logo}
         alt={affiliation.logoAlt}
-        class="affiliation__logo"
         loading="lazy"
       />
-      <div class="affiliation__body">
-        <p class="affiliation__label">{affiliation.label}</p>
-        <p class="affiliation__text">{affiliation.text}</p>
+      <div>
+        <p>{affiliation.text}</p>
         <a
           href={affiliation.linkUrl}
-          class="affiliation__link"
           target="_blank"
           rel="noopener noreferrer"
-          >{affiliation.linkLabel} →</a
+          >{affiliation.linkLabel}</a
         >
       </div>
+    </div>
+  </section>
+
+  {/* 参加誘導 */}
+  <section class="end">
+    <div class="dj-wrap end__inner">
+      <div>
+        <h2 class="dj-shout end__copy">Dojoで<br />会おう</h2>
+        <p class="end__lead dj-phrase">
+          参加申し込みはconnpassで受け付けています。登録していただくと開催ごとにメールでご案内します。
+        </p>
+        <div class="end__actions">
+          <a
+            href="/join/"
+            class="dj-btn dj-btn--primary"
+            >参加方法を見る</a
+          >
+          <a
+            href="/contact/"
+            class="dj-btn"
+            >お問い合わせ</a
+          >
+        </div>
+      </div>
+      <img
+        class="end__deer"
+        src="/images/logo/coderdojo-nara-mark.svg"
+        alt=""
+        width="465"
+        height="434"
+        loading="lazy"
+      />
     </div>
   </section>
 </Page>
 
 <style>
-  .container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding-inline: 32px;
+  p {
+    line-height: 1.85;
+    margin: 0;
   }
 
-  .eyebrow-label {
-    color: var(--brand-navy);
-    font-size: 14px;
-    font-weight: var(--font-weight-bold);
-    letter-spacing: 0.12em;
-    margin: 0 0 16px;
+  .title {
+    font-family: var(--font-display);
+    font-size: clamp(33px, 4vw, 56px);
+    font-weight: var(--font-weight-normal);
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    margin: 0;
+  }
+
+  .title--small {
+    font-size: clamp(28px, 2.6vw, 34px);
   }
 
   /* ヒーロー */
   .hero {
-    background: var(--brand-hero-gradient);
+    background: var(--brand-orange);
+    overflow: hidden;
   }
 
-  .hero__grid {
-    display: grid;
-    /* 幅が縮むほどカードとgapを先に詰めて、本文カラムに余白を残す */
-    grid-template-columns: minmax(0, 1fr) clamp(300px, 28vw, 340px);
-    gap: clamp(24px, 3vw, 40px);
-    padding-block: 64px;
+  .hero__inner {
     align-items: center;
-  }
-
-  .hero__main {
-    /* 見出しをこのカラムの実幅に追従させるためのコンテナ */
-    container-type: inline-size;
-  }
-
-  .hero__intro {
     display: flex;
-    align-items: center;
-    gap: 28px;
-    margin-bottom: 24px;
-  }
-
-  .hero__logo {
-    display: block;
-    flex-shrink: 0;
-    width: auto;
-    height: 120px;
-  }
-
-  .hero__title {
-    font-weight: var(--font-weight-black);
-    /* 「CoderDojo 奈良へようこそ」は約12.6em幅。横のロゴ(115px)とgap(28px)を
-       差し引いた残りを13で割れば、どの幅でも1行を保てる */
-    font-size: clamp(22px, calc((100cqi - 150px) / 13), 38px);
-    line-height: 1.4;
-    margin: 0;
-    color: var(--brand-navy);
-  }
-
-  /* 本文カラムが狭いときはロゴを見出しの上に積み、見出しに全幅を渡す。
-     ビューポートではなくカラム幅で判断するので、2カラム・1カラムのどちらでも同じ基準で効く */
-  @container (width < 480px) {
-    .hero__intro {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 16px;
-    }
-
-    .hero__logo {
-      height: 100px;
-    }
-
-    /* ロゴが横にない分、見出しはカラム幅をそのまま使える */
-    .hero__title {
-      font-size: clamp(22px, calc(100cqi / 13), 38px);
-    }
+    min-height: min(56vw, 800px);
+    position: relative;
   }
 
   .hero__text {
-    font-size: 16px;
-    line-height: 2;
-    margin: 0 0 28px;
-    color: var(--brand-ink-sub);
+    padding-block: 10px calc(var(--dj-slope) + 20px);
+    position: relative;
+    width: 600px;
+    z-index: 1;
   }
 
-  .btn-row {
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
+  .hero h1 {
+    margin: 0;
   }
 
-  /* ボタン */
-  .btn {
-    display: inline-block;
-    font-weight: var(--font-weight-bold);
-    border-radius: 8px;
-    text-decoration: none;
+  .hero__name {
+    display: block;
+    font-size: clamp(17px, 1.7vw, 24px);
+    font-weight: var(--font-weight-black);
+    line-height: 1.35;
+    margin-bottom: 14px;
+  }
+
+  .hero__copy {
+    display: block;
+    font-family: var(--font-display);
+    font-size: min(13.6vw, 196px);
+    font-weight: var(--font-weight-normal);
+    letter-spacing: -0.05em;
+    line-height: 0.98;
+    transform: rotate(-6deg);
+    transform-origin: 0 60%;
     white-space: nowrap;
-    text-align: center;
-    transition: opacity 0.15s ease;
   }
 
-  .btn:hover {
-    opacity: 0.88;
+  .hero__lead {
+    font-weight: var(--font-weight-medium);
+    margin-top: 44px;
+    max-width: 28em;
   }
 
-  .btn--primary {
-    background: var(--brand-navy);
-    color: #fff;
-    padding: 14px 36px;
+  .hero__art {
+    position: absolute;
+    right: -90px;
+    top: -6px;
+    width: min(57vw, 820px);
   }
 
-  .btn--secondary {
-    border: 2px solid var(--brand-navy);
-    color: var(--brand-navy);
-    padding: 12px 36px;
-  }
-
-  .btn--accent {
-    background: var(--brand-amber);
-    color: var(--brand-ink);
-    padding: 12px 28px;
-  }
-
-  .btn--ghost-light {
-    border: 2px solid #fff;
-    color: #fff;
-    padding: 10px 28px;
-  }
-
-  /* 次回開催カード */
-  .event-card {
-    background: #fff;
-    border: 1px solid var(--brand-border);
-    border-radius: 16px;
-    box-shadow: 0 12px 32px rgba(20, 40, 70, 0.12);
-    overflow: hidden;
-  }
-
-  .event-card__ribbon {
-    background: var(--brand-amber);
-    color: var(--brand-ink);
-    font-weight: var(--font-weight-black);
-    text-align: center;
-    padding: 10px;
-    font-size: 15px;
-    letter-spacing: 0.08em;
-  }
-
-  .event-card__body {
-    padding: 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-  }
-
-  .event-card__date {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
-  .event-card__day {
-    font-size: 40px;
-    font-weight: var(--font-weight-black);
-    color: var(--brand-navy);
-  }
-
-  .event-card__weekday {
-    font-size: 18px;
-    font-weight: var(--font-weight-bold);
-    color: var(--brand-navy);
-  }
-
-  .event-card__time {
-    color: var(--brand-ink-sub);
-  }
-
-  .event-card__venue {
-    font-size: 14px;
-    line-height: 1.8;
-    color: var(--brand-ink-sub);
-    margin: 0;
-  }
-
-  .event-card__notice {
-    font-size: 15px;
-    line-height: 1.9;
-    color: var(--brand-ink-sub);
-    margin: 0;
-  }
-
-  .event-card__badges {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .badge {
-    font-size: 13px;
-    font-weight: var(--font-weight-bold);
-    padding: 4px 12px;
-    border-radius: 4px;
-  }
-
-  .badge--success {
-    background: var(--brand-badge-success-bg);
-    color: var(--brand-badge-success-text);
-  }
-
-  .badge--info {
-    background: var(--brand-badge-info-bg);
-    color: var(--brand-navy);
-  }
-
-  .event-card__cta {
-    padding: 12px;
-  }
-
-  /* 写真バンド */
-  .photo-band {
+  .hero__fx {
+    display: block;
+    height: auto;
+    overflow: visible;
     width: 100%;
-    height: 320px;
-    object-fit: cover;
-    display: block;
   }
 
-  /* Be Cool! */
-  .be-cool {
-    padding-block: 64px;
-    display: grid;
-    grid-template-columns: 320px 1fr;
-    gap: 48px;
+  .hero__deer {
+    animation: leap 2.4s ease-in-out infinite alternate;
+    height: auto;
+    left: 12%;
+    position: absolute;
+    top: 17%;
+    width: 74%;
+  }
+
+  .fly {
+    animation: fly 2.6s ease-in-out infinite alternate;
+  }
+
+  @keyframes fly {
+    from {
+      transform: translateY(16px) rotate(-3deg);
+    }
+
+    to {
+      transform: translateY(-20px) rotate(4deg);
+    }
+  }
+
+  @keyframes leap {
+    from {
+      transform: translateY(14px) rotate(4deg);
+    }
+
+    to {
+      transform: translateY(-16px) rotate(-4deg);
+    }
+  }
+
+  /* 次回開催 */
+  .next {
+    background: var(--brand-ink);
+    clip-path: polygon(0 0, 100% var(--dj-slope), 100% 100%, 0 calc(100% - var(--dj-slope)));
+    color: #fff;
+    margin-top: calc(var(--dj-slope) * -1);
+    padding-block: calc(var(--dj-slope) + 36px) calc(var(--dj-slope) + 48px);
+    position: relative;
+    z-index: 2;
+  }
+
+  .next__inner {
     align-items: center;
-  }
-
-  .be-cool__title {
-    font-weight: var(--font-weight-black);
-    font-size: 40px;
-    margin: 0;
-    color: var(--brand-navy);
-    border-left: 6px solid var(--brand-navy);
-    padding-left: 24px;
-    line-height: 1.2;
-  }
-
-  .be-cool__text {
-    line-height: 2;
-    color: var(--brand-ink-sub);
-    margin: 0;
-  }
-
-  /* 開催情報 + 参加誘導 */
-  .info-section {
-    background: var(--brand-surface);
-  }
-
-  .info-section .container {
-    padding-block: 56px;
-  }
-
-  .info-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: var(--brand-border);
-    border: 1px solid var(--brand-border);
-    border-radius: 12px;
-    overflow: hidden;
+    gap: 24px 48px;
+    grid-template-columns: auto 1fr auto;
   }
 
-  .info-cell {
+  .next p {
+    color: #fff;
+  }
+
+  .next__title {
+    color: var(--brand-yellow);
+    font-family: var(--font-display);
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.3;
+    margin: 0;
+    transform: rotate(-3deg);
+  }
+
+  .next .next__date {
+    align-items: baseline;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 21px;
+    font-weight: var(--font-weight-bold);
+    gap: 4px 14px;
+  }
+
+  .next__day {
+    font-family: var(--font-display);
+    font-size: clamp(42px, 4.4vw, 60px);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.3;
+  }
+
+  .next__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .next__badges span {
     background: #fff;
-    padding: 32px;
-  }
-
-  .info-cell__label {
-    font-size: 13px;
-    font-weight: var(--font-weight-bold);
-    color: var(--brand-ink-muted);
-    letter-spacing: 0.1em;
-    margin-bottom: 10px;
-  }
-
-  .info-cell__body {
-    margin: 0;
-    line-height: 1.9;
-    font-size: 15px;
-    font-weight: var(--font-weight-medium);
-  }
-
-  .join-banner {
-    margin-top: 40px;
-    background: var(--brand-navy);
-    color: #fff;
-    border-radius: 12px;
-    padding: 40px 48px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 32px;
-    flex-wrap: wrap;
-  }
-
-  .join-banner__text {
-    min-width: 300px;
-    flex: 1;
-  }
-
-  .join-banner__title {
-    font-weight: var(--font-weight-black);
-    font-size: 24px;
-    margin: 0 0 10px;
-    color: #fff;
-  }
-
-  .join-banner__lead {
-    margin: 0;
-    line-height: 1.9;
-    color: var(--brand-nav-inactive);
-    font-size: 15px;
-  }
-
-  .join-banner__actions {
-    display: flex;
-    gap: 12px;
-    flex: none;
-    flex-wrap: wrap;
-  }
-
-  /* 最近のブログ記事 */
-  .recent-blog {
-    padding-block: 56px;
-  }
-
-  .recent-blog__head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 24px;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .section-title {
-    font-weight: var(--font-weight-black);
-    font-size: 24px;
-    margin: 0;
-    color: var(--brand-navy);
-  }
-
-  .recent-blog__more {
-    font-weight: var(--font-weight-bold);
-    font-size: 14px;
-    color: var(--brand-navy);
-    text-decoration: none;
-  }
-
-  .recent-blog__list {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .recent-blog__row {
-    display: flex;
-    gap: 24px;
-    padding: 18px 8px;
-    border-top: 1px solid var(--brand-border-hairline);
-    align-items: baseline;
+    border-radius: 6px;
     color: var(--brand-ink);
+    font-size: 14px;
+    font-weight: var(--font-weight-bold);
+    line-height: 1.6;
+    padding: 3px 12px;
+  }
+
+  .next__cta {
+    background: var(--brand-yellow);
+    border-color: var(--brand-yellow);
+  }
+
+  .next__cta:hover {
+    background: #fff;
+  }
+
+  .next__cta:focus-visible {
+    outline-color: #fff;
+  }
+
+  /* できること */
+  .can {
+    padding-block: 60px 80px;
+  }
+
+  .can__list {
+    display: grid;
+    gap: 16px;
+    list-style: none;
+    margin: 44px 0 0;
+    padding: 0;
+  }
+
+  .can__list li {
+    align-items: center;
+    background: var(--brand-ink);
+    border-radius: 14px;
+    box-sizing: border-box;
+    color: #fff;
+    display: grid;
+    gap: 20px;
+    grid-template-columns: 70px 340px 1fr;
+    margin-right: 220px;
+    padding: 28px 36px;
+  }
+
+  .can__list li:nth-child(2) {
+    background: var(--brand-blue);
+    margin-inline: 110px;
+  }
+
+  .can__list li:nth-child(3) {
+    background: var(--brand-orange);
+    color: var(--brand-ink);
+    margin-inline: 220px 0;
+  }
+
+  .can__list h3,
+  .can__list p {
+    color: inherit;
+  }
+
+  .can__list h3 {
+    font-family: var(--font-display);
+    font-size: 25px;
+    font-weight: var(--font-weight-normal);
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  .can__no {
+    font-family: var(--font-display);
+    font-size: 60px;
+    line-height: 1;
+  }
+
+  /* 写真 */
+  .photos {
+    align-items: center;
+    display: grid;
+    gap: 20px;
+    grid-template-columns: 1.15fr 1fr 1.15fr;
+    margin-inline: -40px;
+  }
+
+  .photos img {
+    aspect-ratio: 4 / 3;
+    border-radius: 10px;
+    display: block;
+    object-fit: cover;
+    transform: rotate(-3deg);
+    width: 100%;
+  }
+
+  .photos img:nth-child(2) {
+    transform: translateY(-20px) rotate(2deg);
+  }
+
+  .photos img:nth-child(3) {
+    transform: rotate(-2deg);
+  }
+
+  /* ルールと一日の流れ */
+  .rule {
+    background: var(--brand-yellow);
+    clip-path: polygon(0 var(--dj-slope), 100% 0, 100% calc(100% - var(--dj-slope)), 0 100%);
+    margin-top: calc(var(--dj-slope) * -1.3);
+    padding-block: calc(var(--dj-slope) + 90px) calc(var(--dj-slope) + 70px);
+    position: relative;
+  }
+
+  .rule__inner {
+    display: grid;
+    gap: 72px;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .rule__text {
+    margin-top: 24px;
+  }
+
+  .day {
+    margin: 12px 0 0;
+  }
+
+  .day div {
+    border-bottom: 3px solid var(--brand-ink);
+    display: grid;
+    gap: 4px 20px;
+    grid-template-columns: 130px 1fr;
+    line-height: 1.75;
+    padding: 18px 0;
+  }
+
+  .day dt {
+    font-size: 20px;
+    font-weight: var(--font-weight-black);
+  }
+
+  .day dd {
+    margin: 0;
+  }
+
+  .day strong {
+    display: block;
+    font-size: 20px;
+    font-weight: var(--font-weight-black);
+  }
+
+  /* 開催情報 */
+  .info {
+    padding-block: 60px 100px;
+  }
+
+  .info__list {
+    display: grid;
+    gap: 40px;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    margin: 36px 0 0;
+  }
+
+  .info__list div {
+    border-top: 8px solid var(--brand-orange);
+    padding-top: 18px;
+  }
+
+  .info__list dt {
+    font-size: 17px;
+    font-weight: var(--font-weight-black);
+    margin-bottom: 4px;
+  }
+
+  .info__list dd {
+    font-size: 21px;
+    font-weight: var(--font-weight-black);
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  .info__list a,
+  .info__list small {
+    display: block;
+    font-size: 16px;
+    font-weight: var(--font-weight-medium);
+    margin-top: 6px;
+  }
+
+  .info__list a {
+    color: var(--brand-ink);
+    text-underline-offset: 4px;
+  }
+
+  /* ブログ */
+  .blog {
+    background: var(--brand-ink);
+    clip-path: polygon(0 0, 100% var(--dj-slope), 100% 100%, 0 calc(100% - var(--dj-slope)));
+    color: #fff;
+    padding-block: calc(var(--dj-slope) + 36px) calc(var(--dj-slope) + 60px);
+  }
+
+  .blog .title {
+    color: var(--brand-yellow);
+  }
+
+  .blog__list {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+  }
+
+  .blog a {
+    color: #fff;
+    font-weight: var(--font-weight-black);
+  }
+
+  .blog a:hover {
+    color: var(--brand-yellow);
+  }
+
+  .blog a:focus-visible {
+    outline-color: var(--brand-yellow);
+  }
+
+  .blog__list a {
+    align-items: baseline;
+    border-bottom: 3px solid #fff;
+    display: grid;
+    font-size: 21px;
+    gap: 2px 20px;
+    grid-template-columns: 130px 1fr;
+    line-height: 1.55;
+    padding: 22px 0;
     text-decoration: none;
-    transition: opacity 0.15s ease;
+    word-break: auto-phrase;
   }
 
-  .recent-blog__row:last-child {
-    border-bottom: 1px solid var(--brand-border-hairline);
-  }
-
-  .recent-blog__row:hover {
-    opacity: 0.75;
-  }
-
-  .recent-blog__date {
-    font-size: 13px;
-    color: var(--brand-ink-muted);
-    flex: none;
-    width: 110px;
-  }
-
-  .recent-blog__title {
+  .blog__date {
+    font-size: 16px;
     font-weight: var(--font-weight-medium);
   }
 
-  /* サポート企業 */
-  .supporters {
-    background: var(--brand-surface);
-    border-top: 1px solid var(--brand-border-hairline);
+  .blog__more {
+    align-items: center;
+    display: inline-flex;
+    margin-top: 24px;
+    min-height: 44px;
+    text-underline-offset: 6px;
   }
 
-  .supporters .container {
-    padding-block: 56px;
+  /* サポート企業・Raspberry Pi財団 */
+  .thanks {
+    padding-block: 50px 90px;
   }
 
-  .supporters__title {
-    font-weight: var(--font-weight-black);
-    font-size: 24px;
-    margin: 0 0 12px;
-    color: var(--brand-navy);
-    text-align: center;
+  .thanks__lead {
+    margin-top: 8px;
   }
 
-  .supporters__lead {
-    margin: 0 auto 32px;
-    max-width: 640px;
-    text-align: center;
-    line-height: 1.9;
-    font-size: 15px;
-    color: var(--brand-ink-sub);
-  }
-
-  .supporters__list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  .thanks__list {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: 20px;
+    list-style: none;
+    margin: 28px 0 0;
+    padding: 0;
   }
 
-  .supporters__link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 220px;
-    min-height: 104px;
-    padding: 20px 28px;
-    background: #fff;
-    border: 1px solid var(--brand-border);
-    border-radius: 12px;
-    transition: box-shadow 0.15s ease;
+  .thanks__list li {
+    flex: 1 1 220px;
   }
 
-  .supporters__link:hover {
-    box-shadow: 0 8px 20px rgba(20, 40, 70, 0.12);
+  .thanks__list a {
+    border: 3px solid var(--brand-ink);
+    border-radius: 10px;
+    display: grid;
+    height: 100px;
+    place-items: center;
   }
 
-  .supporters__logo {
-    display: block;
-    width: auto;
-    max-width: 100%;
+  .thanks__list img {
     height: 48px;
-  }
-
-  /* Raspberry Pi財団 */
-  .affiliation {
-    border-top: 1px solid var(--brand-border);
-    background: #fff;
-  }
-
-  .affiliation__inner {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 40px;
-    padding-block: 44px;
-  }
-
-  .affiliation__logo {
-    /* 横長ロゴ（800 : 226）。高さ基準で表示する */
-    display: block;
-    flex: none;
+    max-width: 200px;
+    object-fit: contain;
     width: auto;
-    height: 56px;
   }
 
-  .affiliation__body {
-    max-width: 520px;
+  .part-of {
+    align-items: center;
+    display: grid;
+    gap: 40px;
+    grid-template-columns: 220px 1fr;
+    margin-top: 48px;
   }
 
-  .affiliation__label {
-    font-size: 12px;
-    font-weight: var(--font-weight-bold);
-    letter-spacing: 0.16em;
-    color: var(--brand-ink-muted);
-    margin: 0 0 8px;
+  .part-of img {
+    display: block;
+    width: 100%;
   }
 
-  .affiliation__text {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.9;
-    color: var(--brand-ink-sub);
-  }
-
-  .affiliation__link {
+  .part-of a {
+    color: var(--brand-ink);
     display: inline-block;
-    margin-top: 10px;
-    font-size: 14px;
     font-weight: var(--font-weight-bold);
-    color: var(--brand-navy);
-    text-decoration: none;
+    margin-top: 6px;
+    text-underline-offset: 4px;
   }
 
-  .affiliation__link:hover {
-    text-decoration: underline;
+  /* 参加誘導 */
+  .end {
+    background: var(--brand-orange);
+    overflow: hidden;
+    padding-block: 90px 80px;
+  }
+
+  .end__inner {
+    align-items: center;
+    display: grid;
+    gap: 48px;
+    grid-template-columns: 1fr 330px;
+  }
+
+  .end__copy {
+    font-size: clamp(60px, 8.4vw, 120px);
+    transform: rotate(-4deg);
+    transform-origin: 0 50%;
+  }
+
+  .end__lead {
+    font-weight: var(--font-weight-medium);
+    margin: 44px 0 26px;
+    max-width: 32em;
+  }
+
+  .end__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .end__deer {
+    height: auto;
+    transform: rotate(-8deg);
+    width: 100%;
   }
 
   /* レスポンシブ */
-  @media (width < 900px) {
-    .hero__grid {
-      grid-template-columns: 1fr;
-      gap: 32px;
-      padding-block: 48px;
-    }
-
-    /* 1カラムではヒーロー全体を中央に揃える */
-    .hero__main {
-      text-align: center;
-    }
-
-    .hero__intro {
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* 中央揃えの本文が間延びしないよう行長を抑える */
+  @media (width < 1240px) {
     .hero__text {
-      max-width: 34em;
-      margin-inline: auto;
+      width: 47%;
     }
 
-    .btn-row {
-      justify-content: center;
+    .next__inner {
+      grid-template-columns: 1fr auto;
     }
 
-    .event-card {
-      width: 100%;
-      max-width: 420px;
-      margin-inline: auto;
+    .next__title {
+      grid-column: 1 / -1;
+      justify-self: start;
     }
 
-    .be-cool {
-      grid-template-columns: 1fr;
-      gap: 24px;
-      padding-block: 48px;
+    .can__list li {
+      grid-template-columns: 60px 260px 1fr;
+      margin-right: 80px;
     }
 
-    .info-grid {
-      grid-template-columns: 1fr;
+    .can__list li:nth-child(2) {
+      margin-inline: 40px;
+    }
+
+    .can__list li:nth-child(3) {
+      margin-inline: 80px 0;
     }
   }
 
-  @media (width < 640px) {
-    .container {
-      padding-inline: 20px;
+  @media (width < 800px) {
+    .hero__inner {
+      display: block;
+      min-height: 0;
+      padding-top: 20px;
     }
 
-    .be-cool__title {
-      font-size: 32px;
+    .hero__text {
+      padding: 0;
+      width: auto;
     }
 
-    .join-banner {
-      padding: 28px 24px;
+    .hero__copy {
+      font-size: min(29vw, 196px);
     }
 
-    .recent-blog__row {
-      flex-direction: column;
-      gap: 4px;
+    .hero__lead {
+      margin-top: 30px;
     }
 
-    .supporters__link {
-      min-width: 0;
-      width: 100%;
-      min-height: 88px;
-      padding: 16px 20px;
+    .hero__art {
+      margin: 10px -6% 0;
+      padding-bottom: calc(var(--dj-slope) + 32px);
+      position: relative;
+      right: 0;
+      top: 0;
+      width: 112%;
     }
 
-    .supporters__logo {
-      height: 40px;
+    .hero__deer {
+      top: 14%;
     }
 
-    .affiliation__inner {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 20px;
-      padding-block: 36px;
+    .next__inner,
+    .rule__inner,
+    .info__list,
+    .part-of,
+    .end__inner {
+      grid-template-columns: minmax(0, 1fr);
     }
 
-    .affiliation__logo {
-      height: 44px;
+    .can {
+      padding-block: 48px 60px;
+    }
+
+    .can__list {
+      margin-top: 26px;
+    }
+
+    .can__list li:nth-child(n) {
+      gap: 8px 10px;
+      grid-template-columns: 48px 1fr;
+      margin-inline: 0;
+      padding: 22px 20px;
+    }
+
+    .can__list h3 {
+      font-size: 21px;
+    }
+
+    .can__list p {
+      grid-column: 1 / -1;
+    }
+
+    .can__no {
+      font-size: 42px;
+    }
+
+    .photos {
+      gap: 12px;
+      grid-template-columns: 1fr 1fr;
+      margin-inline: 0;
+    }
+
+    .photos img:nth-child(3) {
+      display: none;
+    }
+
+    .rule {
+      padding-block: calc(var(--dj-slope) + 60px) calc(var(--dj-slope) + 40px);
+    }
+
+    .rule__inner {
+      gap: 44px;
+    }
+
+    .day div {
+      grid-template-columns: 104px 1fr;
+    }
+
+    .day dt {
+      font-size: 18px;
+    }
+
+    .info {
+      padding-block: 48px 64px;
+    }
+
+    .info__list {
+      gap: 28px;
+    }
+
+    .blog__list a {
+      font-size: 18px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .blog__date {
+      font-size: 15px;
+    }
+
+    .thanks {
+      padding-block: 44px 64px;
+    }
+
+    .part-of {
+      gap: 18px;
+    }
+
+    .part-of img {
+      width: 200px;
+    }
+
+    .end {
+      padding-block: 64px 56px;
+    }
+
+    .end__inner {
+      gap: 24px;
+    }
+
+    .end__copy {
+      font-size: 17vw;
+    }
+
+    .end__deer {
+      justify-self: end;
+      width: 60%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fly,
+    .hero__deer {
+      animation: none;
     }
   }
 </style>
